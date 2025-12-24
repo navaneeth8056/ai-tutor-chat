@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Tutor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<div class="app-container">
+
+  <div class="header">
+    <h1>📘 AI Tutor</h1>
+    <p>Upload a document · Learn by conversation</p>
+  </div>
+
+  <!-- Upload -->
+  <div class="card upload-card">
+    <input type="file" id="pdfFile" accept="application/pdf" />
+    <button onclick="uploadPDF()">Upload PDF</button>
+    <div id="loader" class="loader hidden"></div>
+  </div>
+
+  <!-- Topics -->
+  <div id="topics" class="topics-container"></div>
+
+  <!-- Chat -->
+  <div id="chatSection" class="chat-section hidden">
+    <h3 id="selectedTopic"></h3>
+
+    <div id="chatBox" class="chat-box"></div>
+
+    <div class="chat-input">
+      <input
+        id="questionInput"
+        placeholder="Ask a doubt..."
+        onkeypress="if(event.key==='Enter') askQuestion()"
+      />
+      <button onclick="askQuestion()">Ask</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
